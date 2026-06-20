@@ -1,0 +1,15 @@
+# Phase 1 dependencies — pinned. Each is justified per PRD §4 ("keep dependencies
+# minimal and standard; each new one needs a one-line justification") and §8.
+# Later phases add their own deps (pandas/numpy for data, matplotlib for plots,
+# statsmodels/scikit-learn for forecasting, streamlit for the dashboard) when
+# that phase is built — not before (phase discipline, PRD §9).
+
+pulp[cbc]==3.3.2   # open-source ILP modeling; the [cbc] extra ships the CBC solver
+                   # binary. ILP is optimal, fast at this scale, and fully
+                   # explainable — the transparent method the PRD requires over RL.
+cbcbox==2.929      # the CBC solver binary pulled in by pulp[cbc]; pinned explicitly
+                   # so the exact solver build is reproducible.
+pytest==9.1.1      # runs the Phase 1 acceptance gate (tests/test_scheduler.py).
+matplotlib==3.11.0 # static plots only (the load-shifting demo figure, later the
+                   # real-data plots). Imported lazily, so the core scheduler and
+                   # the `python -m src.demo` smoke test run without it.
